@@ -1,0 +1,12 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+exports_files([
+    "pyproject.toml",
+    "uv.lock",
+])
+
+py_binary(
+    name = "repro",
+    srcs = ["repro.py"],
+    deps = ["@deps//:rerun-sdk"],
+)
